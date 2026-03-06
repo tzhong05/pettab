@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "PetTab - Browser Pet",
+  "version": "0.1.0",
+  "description": "A tiny pet that grows as you browse.",
+  "permissions": ["storage", "tabs", "idle", "alarms"],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_title": "PetTab",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "service_worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content_script.js"],
+      "css": ["pet.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+  {
+    "resources": ["assets/**"],
+    "matches": ["<all_urls>"]
+  }
+]
+}

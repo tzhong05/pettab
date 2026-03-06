@@ -1,0 +1,46 @@
+/* pet.css */
+#pettab-root {
+  position: fixed;
+  z-index: 2147483647;
+  pointer-events: none;
+}
+
+#pettab-pet {
+  position: fixed;
+  pointer-events: auto;
+  user-select: none;
+  cursor: grab;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0px;
+}
+
+/* ✅ 不强制大小：按图片本身大小显示 */
+#pettab-sprite {
+  display: block;
+  height: auto;
+  width: auto;
+  image-rendering: pixelated;
+  transform: scale(0.5);
+  transform-origin: center;
+}
+
+/* ✅ 只保留底部 hunger 条 */
+#pettab-bar {
+  position: relative;
+  width: 100px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(0,0,0,0.12);
+  overflow: hidden;
+  margin-top: -30px;
+}
+
+#pettab-bar-fill {
+  height: 100%;
+  width: 60%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #63d471, #4fd1c5);
+}

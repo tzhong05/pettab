@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PetTab</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 0; width: 280px; }
+    .wrap { padding: 12px; }
+    .title { font-weight: 700; font-size: 14px; margin-bottom: 8px; display:flex; align-items:center; gap:8px;}
+    .card { border: 1px solid #eee; border-radius: 12px; padding: 10px; margin-top: 10px; }
+    .row { display:flex; justify-content:space-between; margin: 6px 0; font-size: 13px; }
+    .btns { display:flex; gap:8px; margin-top: 10px; }
+    button { flex:1; border:0; border-radius: 10px; padding: 10px; font-weight: 600; cursor:pointer; }
+    .primary { background:#111; color:#fff; }
+    .ghost { background:#f3f4f6; color:#111; }
+    .small { font-size: 12px; color:#666; margin-top:8px; line-height:1.3;}
+    .err { color:#b91c1c; font-size:12px; margin-top:8px; min-height: 16px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="title">🐾 PetTab <span id="mood"></span></div>
+
+    <div class="card">
+      <div class="row"><span>Today</span><span id="today">--</span></div>
+      <div class="row"><span>Food</span><span id="food">--</span></div>
+      <div class="row"><span>Hunger</span><span id="hunger">--</span></div>
+      <div class="row"><span>Level</span><span id="level">--</span></div>
+    </div>
+
+    <div class="btns">
+      <button class="ghost" id="toggle">Hide</button>
+      <button class="primary" id="feed">Feed</button>
+    </div>
+
+    <div class="err" id="err"></div>
+    <div class="small">规则：每浏览 10 分钟 +1 food。Feed 消耗 1 food，饥饿值 +15。</div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
